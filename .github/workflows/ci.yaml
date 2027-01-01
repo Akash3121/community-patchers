@@ -10,6 +10,10 @@ jobs:
   test-patchers:
     runs-on: ubuntu-latest
     steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: score-spec/setup-score@5fe189d5b1bcb5f9efd9fb35a0e99e479c0a810c # v3.2.8
